@@ -1,4 +1,5 @@
 import berita from '../data/berita.js';
+import buatCrud from '../utils/crud.js';
 
 /**
  * @param {import("express").Request} _req
@@ -12,3 +13,8 @@ export const getBerita = (_req, res) => {
         data: berita
     });
 };
+export const {
+    tambah: tambahBerita,
+    ubah: ubahBerita,
+    hapus: hapusBerita
+} = buatCrud({ nama: 'berita', daftar: berita, teks: ['judul', 'tanggal', 'kategori', 'isi'] });

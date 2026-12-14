@@ -7,6 +7,8 @@ import beritaRoutes from './routes/beritaRoutes.js';
 import karirRoutes from './routes/karirRoutes.js';
 import pedomanRoutes from './routes/pedomanRoutes.js';
 import yudisiumRoutes from './routes/yudisiumRoutes.js';
+import pendaftaranRoutes from './routes/pendaftaranRoutes.js';
+import { login } from './middleware/auth.js';
 
 const app = express();
 
@@ -21,6 +23,8 @@ app.use('/api/berita', beritaRoutes);
 app.use('/api/karir', karirRoutes);
 app.use('/api/pedoman', pedomanRoutes);
 app.use('/api/yudisium', yudisiumRoutes);
+app.use('/api/pendaftaran', pendaftaranRoutes);
+app.post('/api/login', login);
 
 
 /**

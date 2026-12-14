@@ -1,4 +1,5 @@
 import karir from '../data/karir.js';
+import buatCrud from '../utils/crud.js';
 
 /**
  * @param {import("express").Request} _req
@@ -12,3 +13,8 @@ export const getKarir = (_req, res) => {
         data: karir
     });
 };
+export const {
+    tambah: tambahKarir,
+    ubah: ubahKarir,
+    hapus: hapusKarir
+} = buatCrud({ nama: 'karir', daftar: karir, teks: ['posisi', 'perusahaan', 'lokasi', 'status'], list: ['kualifikasi'] });
